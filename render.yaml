@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kiosk-orchestrator
+    env: python
+    plan: starter   # free works to test; paid > more uptime & faster cold starts
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn cloud_orchestrator:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SIGNAL_SECRET
+        sync: false
+      - key: ALLOWED_SKEW_SEC
+        value: "60"
